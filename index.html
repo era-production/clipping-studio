@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clipping Studio AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101014;color:white;
+ font-family:Arial,sans-serif;padding:25px 16px;
+}
+main{max-width:600px;margin:auto}
+h1{color:#e9bd65;text-align:center}
+.sub{text-align:center;color:#aaa}
+.card{
+ background:#1c1c24;padding:22px;
+ border:1px solid #393943;border-radius:16px;
+ margin-top:25px;
+}
+input,button{
+ width:100%;padding:15px;margin-top:12px;
+ border-radius:9px;font-size:15px;
+}
+input{background:#101014;color:white;border:1px solid #555}
+button{
+ background:#d6aa55;color:#17120a;
+ border:0;font-weight:bold;cursor:pointer;
+}
+.result{white-space:pre-wrap;color:#ddd;line-height:1.6}
+.small{color:#999;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>✂ CLIPPING STUDIO AI</h1>
+<p class="sub">Your YouTube Shorts SEO Assistant</p>
+
+<div class="card">
+<h2>Analyze Your Video</h2>
+<input id="url" placeholder="Paste YouTube video URL">
+<input id="topic" placeholder="Video topic or creator name">
+<button onclick="generate()">GENERATE SEO</button>
+<p class="small">Generate titles, descriptions and hashtags.</p>
+</div>
+
+<div class="card" id="results" style="display:none">
+<h2>Your SEO Results</h2>
+<div id="output" class="result"></div>
+<button onclick="copyResult()">COPY ALL RESULTS</button>
+</div>
+</main>
+
+<script>
+function generate(){
+ const url=document.getElementById('url').value.trim();
+ const topic=document.getElementById('topic').value.trim();
+ if(!url || !topic){
+  alert("Please enter the video URL and topic.");
+  return;
+ }
+ if(!url.includes("youtube.com") && !url.includes("youtu.be")){
+  alert("Please enter a valid YouTube URL.");
+  return;
+ }
+ const title=topic+" - The Moment You Need to See!";
+ const description="Watch this amazing moment from "+topic+"! Subscribe for more exciting Shorts.";
+ const hashtags="#Shorts #YouTubeShorts #Viral #"+topic.replace(/[^a-zA-Z0-9]/g,"");
+ const text="TITLE:\n"+title+
+ "\n\nDESCRIPTION:\n"+description+
+ "\n\nHASHTAGS:\n"+hashtags+
+ "\n\nVIDEO SOURCE:\n"+url;
+ document.getElementById('output').textContent=text;
+ document.getElementById('results').style.display='block';
+}
+function copyResult(){
+ navigator.clipboard.writeText(
+ document.getElementById('output').textContent
+ ).then(()=>alert("Copied!"));
+}
+</script>
+</body>
+</html>
