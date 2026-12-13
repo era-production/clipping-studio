@@ -4,80 +4,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clipping Studio AI</title>
+<title>Clipping Studio | Create Viral Shorts</title>
+<meta name="description" content="Turn long videos into viral shorts with Clipping Studio. Create titles, descriptions and hashtags for your content.">
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#101014;color:white;
- font-family:Arial,sans-serif;padding:25px 16px;
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif;line-height:1.6}
+:root{--gold:#d6ad55;--muted:#aaa}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #292929}
+.logo{font-size:23px;font-weight:900;color:var(--gold)}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{text-align:center;padding:95px 20px 75px;background:radial-gradient(ellipse at top,#30230c 0%,#080808 65%)}
+.tag{display:inline-block;border:1px solid #80652e;color:var(--gold);padding:7px 15px;border-radius:30px;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.08;margin:25px auto;max-width:850px}
+h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:600px;margin:0 auto 30px}
+.btn{display:inline-block;background:var(--gold);color:#111;text-decoration:none;padding:14px 25px;border-radius:7px;font-weight:bold}
+section{padding:65px 7%}
+.section-title{text-align:center;font-size:32px;margin-bottom:12px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:35px}
+.tool{max-width:750px;margin:auto;background:#111;border:1px solid #38302a;border-radius:16px;padding:28px}
+label{display:block;margin:18px 0 8px;color:var(--gold);font-size:14px}
+input,textarea{width:100%;padding:14px;background:#080808;border:1px solid #393939;border-radius:8px;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+button{border:0;cursor:pointer}
+.generate{width:100%;margin-top:20px;padding:15px;background:var(--gold);color:#111;font-weight:bold;border-radius:8px;font-size:16px}
+.output{display:none;margin-top:25px;padding:18px;background:#080808;border:1px solid #444;border-radius:10px}
+.output h3{color:var(--gold);margin:12px 0 5px}
+.output p{white-space:pre-wrap;color:#ddd}
+.copy{margin-top:10px;background:#292929;color:white;padding:9px 14px;border-radius:6px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.feature{background:#111;border:1px solid #292929;padding:25px;border-radius:12px}
+.feature h3{color:var(--gold);margin-bottom:10px}
+.feature p{color:var(--muted);font-size:14px}
+.steps{max-width:650px;margin:30px auto;color:#ddd}
+.steps p{padding:13px;border-bottom:1px solid #292929}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #292929;font-size:13px}
+@media(max-width:650px){
+header{padding:18px 5%}nav a{margin-left:10px;font-size:12px}
+.hero{padding:70px 18px}
+section{padding:50px 5%}
+.features{grid-template-columns:1fr}
+.tool{padding:20px}
 }
-main{max-width:600px;margin:auto}
-h1{color:#e9bd65;text-align:center}
-.sub{text-align:center;color:#aaa}
-.card{
- background:#1c1c24;padding:22px;
- border:1px solid #393943;border-radius:16px;
- margin-top:25px;
-}
-input,button{
- width:100%;padding:15px;margin-top:12px;
- border-radius:9px;font-size:15px;
-}
-input{background:#101014;color:white;border:1px solid #555}
-button{
- background:#d6aa55;color:#17120a;
- border:0;font-weight:bold;cursor:pointer;
-}
-.result{white-space:pre-wrap;color:#ddd;line-height:1.6}
-.small{color:#999;font-size:12px}
 </style>
 </head>
 <body>
+<header>
+<div class="logo">CLIPPING STUDIO</div>
+<nav>
+<a href="#tool">Studio</a>
+<a href="#features">Features</a>
+</nav>
+</header>
+
 <main>
-<h1>✂ CLIPPING STUDIO AI</h1>
-<p class="sub">Your YouTube Shorts SEO Assistant</p>
-
-<div class="card">
-<h2>Analyze Your Video</h2>
-<input id="url" placeholder="Paste YouTube video URL">
-<input id="topic" placeholder="Video topic or creator name">
-<button onclick="generate()">GENERATE SEO</button>
-<p class="small">Generate titles, descriptions and hashtags.</p>
+<div class="hero">
+<div class="tag">THE CREATOR'S WORKSPACE</div>
+<h1>TURN LONG VIDEOS INTO <span>VIRAL SHORTS</span></h1>
+<p>Your creator journey starts here. Generate catchy titles, descriptions and hashtags for your YouTube Shorts.</p>
+<a class="btn" href="#tool">START CREATING →</a>
 </div>
 
-<div class="card" id="results" style="display:none">
-<h2>Your SEO Results</h2>
-<div id="output" class="result"></div>
-<button onclick="copyResult()">COPY ALL RESULTS</button>
+<section id="tool">
+<h2 class="section-title">Your Shorts Studio</h2>
+<p class="section-sub">Create SEO-ready content for your next video.</p>
+<div class="tool">
+<label for="video">YouTube Video URL (optional)</label>
+<input id="video" type="url" placeholder="Paste your YouTube link here">
+<label for="topic">Video Topic</label>
+<input id="topic" type="text" placeholder="Example: MrBeast funny challenge">
+<label for="keywords">Main Keywords</label>
+<input id="keywords" type="text" placeholder="funny, challenge, viral">
+<button class="generate" onclick="generateContent()">GENERATE MY CONTENT ✦</button>
+<div class="output" id="output">
+<h3>SEO Title</h3>
+<p id="title"></p>
+<button class="copy" onclick="copyText('title')">Copy Title</button>
+<h3>Description</h3>
+<p id="description"></p>
+<button class="copy" onclick="copyText('description')">Copy Description</button>
+<h3>Hashtags</h3>
+<p id="hashtags"></p>
+<button class="copy" onclick="copyText('hashtags')">Copy Hashtags</button>
 </div>
+</div>
+</section>
+
+<section id="features">
+<h2 class="section-title">Built For Creators</h2>
+<p class="section-sub">Everything starts with a great idea.</p>
+<div class="features">
+<div class="feature">
+<h3>✦ SEO Generator</h3>
+<p>Create catchy titles, descriptions and hashtags for your Shorts.</p>
+</div>
+<div class="feature">
+<h3>▶ Creator Workflow</h3>
+<p>Organize your ideas and prepare your next short-form video.</p>
+</div>
+<div class="feature">
+<h3>⚡ Mobile Friendly</h3>
+<p>Use your creator workspace on mobile, tablet or desktop.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">How It Works</h2>
+<div class="steps">
+<p>01 — Enter your video topic.</p>
+<p>02 — Add your main keywords.</p>
+<p>03 — Generate your SEO content.</p>
+<p>04 — Copy and use it for your Shorts.</p>
+</div>
+</section>
 </main>
 
+<footer>
+© 2026 Clipping Studio. Built for creators.
+</footer>
+
 <script>
-function generate(){
- const url=document.getElementById('url').value.trim();
- const topic=document.getElementById('topic').value.trim();
- if(!url || !topic){
-  alert("Please enter the video URL and topic.");
-  return;
- }
- if(!url.includes("youtube.com") && !url.includes("youtu.be")){
-  alert("Please enter a valid YouTube URL.");
-  return;
- }
- const title=topic+" - The Moment You Need to See!";
- const description="Watch this amazing moment from "+topic+"! Subscribe for more exciting Shorts.";
- const hashtags="#Shorts #YouTubeShorts #Viral #"+topic.replace(/[^a-zA-Z0-9]/g,"");
- const text="TITLE:\n"+title+
- "\n\nDESCRIPTION:\n"+description+
- "\n\nHASHTAGS:\n"+hashtags+
- "\n\nVIDEO SOURCE:\n"+url;
- document.getElementById('output').textContent=text;
- document.getElementById('results').style.display='block';
+function generateContent(){
+const topic=document.getElementById("topic").value.trim();
+const keywords=document.getElementById("keywords").value.trim();
+if(!topic){
+alert("Please enter your video topic first!");
+return;
 }
-function copyResult(){
- navigator.clipboard.writeText(
- document.getElementById('output').textContent
- ).then(()=>alert("Copied!"));
+const tags=keywords.split(",").map(x=>x.trim()).filter(Boolean);
+const hashtags=tags.map(x=>"#"+x.replace(/\s+/g,"")).join(" ");
+document.getElementById("title").textContent=topic+" 🔥 | Must Watch #Shorts";
+document.getElementById("description").textContent=
+"Watch this exciting short about "+topic+"!\n\nLike, share and subscribe for more amazing videos.\n\n"+(hashtags||"#Shorts #Viral");
+document.getElementById("hashtags").textContent=
+(hashtags?hashtags+" ":"")+"#Shorts #YouTubeShorts #Viral";
+document.getElementById("output").style.display="block";
+}
+function copyText(id){
+const text=document.getElementById(id).textContent;
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(text).then(()=>alert("Copied!"));
+}else{
+const area=document.createElement("textarea");
+area.value=text;
+document.body.appendChild(area);
+area.select();
+document.execCommand("copy");
+area.remove();
+alert("Copied!");
+}
 }
 </script>
 </body>
